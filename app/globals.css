@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; --ink: #18231f; --moss: #27634f; --lime: #d9ef8b; --paper: #f6f7f2; --muted: #748079; --line: #e3e8e1; --coral: #ef785d; }
+* { box-sizing: border-box; }
+html { min-width: 320px; background: var(--paper); }
+body { margin: 0; color: var(--ink); background: var(--paper); font-family: "Avenir Next", Avenir, "Trebuchet MS", sans-serif; -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+::selection { color: var(--ink); background: var(--lime); }
+.page-grain { background-image: radial-gradient(rgba(24,35,31,.045) .65px, transparent .65px); background-size: 7px 7px; }
+.panel { background: white; border: 1px solid var(--line); border-radius: 8px; }
+.field { display: block; width: 100%; min-height: 48px; border: 1px solid #dfe5df; border-radius: 6px; background: #fff; padding: 11px 13px; color: var(--ink); outline: none; }
+.field:focus { border-color: var(--moss); box-shadow: 0 0 0 3px rgba(39,99,79,.12); }
+.field::placeholder { color: #a0aaa3; }
+.label { display: block; margin-bottom: 7px; color: #5e6a62; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.btn-primary { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 6px; background: var(--moss); padding: 0 18px; color: white; font-weight: 700; transition: background .16s, transform .16s; }
+.btn-primary:hover { background: #1e503f; }
+.btn-primary:active { transform: translateY(1px); }
+.btn-secondary { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line); border-radius: 6px; background: white; padding: 0 14px; color: var(--ink); font-weight: 650; }
+.btn-secondary:hover { background: #f6f8f5; }
+.btn-danger { color: #a33e2b; border-color: #f0cfc8; background: #fff9f7; }
+.status-dot { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: #73ad67; box-shadow: 0 0 0 4px rgba(115,173,103,.13); }
+@keyframes rise-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.animate-rise { animation: rise-in .35s ease-out both; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
