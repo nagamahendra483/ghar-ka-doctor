@@ -26,7 +26,7 @@ import { BarChart3, Clock3, History, House, LogOut, Menu, Users, Wrench } from "
 import { useAuth } from "@/components/auth-provider";
 import { supabase } from "@/lib/supabase";
 
-const drawerWidth = 256;
+const drawerWidth = 272;
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -38,10 +38,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const isAdmin = profile?.role === "admin";
   const links = isAdmin
     ? [
-        { href: "/app", label: "Live dashboard", icon: <House size={18} /> },
-        { href: "/app/entries", label: "Time entries", icon: <Clock3 size={18} /> },
+        { href: "/app", label: "Live board", icon: <House size={18} /> },
+        { href: "/app/entries", label: "Entries", icon: <Clock3 size={18} /> },
         { href: "/app/reports", label: "Reports", icon: <BarChart3 size={18} /> },
-        { href: "/app/manage", label: "People & homes", icon: <Users size={18} /> },
+        { href: "/app/manage", label: "Manage", icon: <Users size={18} /> },
       ]
     : [
         { href: "/app", label: "My work", icon: <House size={18} /> },
@@ -55,8 +55,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const navigation = (
     <Box sx={{ display: "flex", height: "100%", flexDirection: "column", bgcolor: "background.paper" }}>
-      <Toolbar sx={{ minHeight: "72px !important", px: 2.5, gap: 1.5 }}>
-        <Avatar variant="rounded" sx={{ bgcolor: "secondary.main", color: "primary.dark", width: 40, height: 40 }}>
+      <Toolbar sx={{ minHeight: "86px !important", px: 2.5, gap: 1.5 }}>
+        <Avatar variant="rounded" sx={{ bgcolor: "secondary.main", color: "primary.dark", width: 44, height: 44, borderRadius: 2.5 }}>
           <Wrench size={20} />
         </Avatar>
         <Box>
@@ -65,12 +65,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </Box>
       </Toolbar>
       <Divider />
-      <Box sx={{ px: 2, py: 2 }}>
-        <Chip size="small" label={isAdmin ? "Business admin" : profile?.trade || "Worker"} color={isAdmin ? "primary" : "default"} />
-        <Typography variant="body2" sx={{ mt: 1, fontWeight: 700 }}>{profile?.full_name || "Team member"}</Typography>
+      <Box sx={{ px: 2.75, py: 2.2 }}>
+        <Typography variant="caption" sx={{ display: "block", mb: 1.25, color: "text.secondary", fontWeight: 800, letterSpacing: ".12em" }}>WORKSPACE</Typography>
       </Box>
-      <Divider />
-      <List sx={{ px: 1.25, py: 1.5 }}>
+      <List sx={{ px: 1.25, py: 0 }}>
         {links.map((item) => {
           const selected = pathname === item.href || (item.href !== "/app" && pathname.startsWith(`${item.href}/`));
           return (
@@ -80,7 +78,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               href={item.href}
               selected={selected}
               onClick={() => setMobileOpen(false)}
-              sx={{ minHeight: 48, mb: 0.5, borderRadius: 1.5, color: selected ? "primary.dark" : "text.secondary", "&.Mui-selected": { bgcolor: "#eaf2e8", color: "primary.dark" }, "&.Mui-selected:hover": { bgcolor: "#e3eee0" } }}
+              sx={{ minHeight: 52, mb: 0.75, px: 1.5, borderRadius: 2, color: selected ? "primary.dark" : "text.secondary", "&.Mui-selected": { bgcolor: "#eaf2e8", color: "primary.dark", boxShadow: "inset 0 0 0 1px rgba(39,99,79,.035)" }, "&.Mui-selected:hover": { bgcolor: "#e3eee0" } }}
             >
               <ListItemIcon sx={{ minWidth: 38, color: "inherit" }}>{item.icon}</ListItemIcon>
               <ListItemText primary={item.label} sx={{ "& .MuiListItemText-primary": { fontSize: 14, fontWeight: selected ? 750 : 600 } }} />
@@ -88,10 +86,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           );
         })}
       </List>
-      <Box sx={{ mt: "auto", p: 2 }}>
+      <Box sx={{ mt: "auto", p: 1.5 }}>
         <Divider sx={{ mb: 1.5 }} />
-        <Stack direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "space-between" }}>
-          <Typography variant="caption" color="text.secondary">Times shown in IST</Typography>
+        <Stack direction="row" spacing={1.25} sx={{ alignItems: "center", mx: 0.5, mb: 0.5, p: 1.25, border: "1px solid #edf0eb", borderRadius: 2.5, bgcolor: "#fbfcf8" }}>
+          <Avatar sx={{ width: 40, height: 40, bgcolor: "#eee7dc", color: "#805a3b", fontSize: 13, fontWeight: 800 }}>
+            {profile?.full_name?.charAt(0)?.toUpperCase() || "T"}
+          </Avatar>
+          <Box sx={{ minWidth: 0, flex: 1 }}>
+            <Typography variant="body2" noWrap sx={{ fontWeight: 800 }}>{profile?.full_name || "Team member"}</Typography>
+            <Typography variant="caption" color="text.secondary" noWrap>{isAdmin ? "Administrator" : profile?.trade || "Worker"}</Typography>
+          </Box>
           <Tooltip title="Sign out">
             <IconButton aria-label="Sign out" onClick={() => void signOut()} size="small" sx={{ minWidth: 40, minHeight: 40 }}>
               <LogOut size={18} />
@@ -104,9 +108,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <Box sx={{ minHeight: "100vh", bgcolor: "background.default" }}>
-      <AppBar position="fixed" color="inherit" elevation={0} sx={{ borderBottom: 1, borderColor: "divider", zIndex: (value) => value.zIndex.drawer + 1, ml: { md: `${drawerWidth}px` }, width: { md: `calc(100% - ${drawerWidth}px)` } }}>
+      <AppBar position="fixed" color="inherit" elevation={0} sx={{ display: { xs: "block", md: "none" }, borderBottom: 1, borderColor: "divider", zIndex: (value) => value.zIndex.drawer + 1 }}>
         <Toolbar sx={{ minHeight: "64px !important", gap: 1.5 }}>
-          {isMobile && <IconButton aria-label="Open navigation" onClick={() => setMobileOpen(true)} edge="start"><Menu size={21} /></IconButton>}
+          <IconButton aria-label="Open navigation" onClick={() => setMobileOpen(true)} edge="start"><Menu size={21} /></IconButton>
           <Typography variant="subtitle1" sx={{ flex: 1, fontWeight: 750 }}>{links.find((item) => pathname === item.href || (item.href !== "/app" && pathname.startsWith(`${item.href}/`)))?.label || "Work log"}</Typography>
           <Chip size="small" variant="outlined" label={isAdmin ? "ADMIN" : "WORKER"} sx={{ fontWeight: 800, letterSpacing: ".04em" }} />
           <Tooltip title="Sign out">
@@ -123,7 +127,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       >
         {navigation}
       </Drawer>
-      <Box component="main" sx={{ ml: { md: `${drawerWidth}px` }, pt: { xs: 10, md: 11 }, px: { xs: 2, sm: 3, lg: 4 }, pb: { xs: 4, md: 6 }, minHeight: "100vh" }}>
+      <Box component="main" sx={{ ml: { md: `${drawerWidth}px` }, pt: { xs: 10, md: 8 }, px: { xs: 2, sm: 3, lg: 5, xl: 7 }, pb: { xs: 5, md: 8 }, minHeight: "100vh", backgroundImage: "radial-gradient(rgba(24,35,31,.028) .65px, transparent .65px)", backgroundSize: "8px 8px" }}>
         {children}
       </Box>
     </Box>
