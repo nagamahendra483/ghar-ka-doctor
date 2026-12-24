@@ -119,6 +119,56 @@ button { cursor: pointer; }
   border-radius: 9px;
   transition: background .15s, color .15s;
 }
+.entry-card-actions .action-edit { color: #46665a; background: #f2f5f1; }
+.entry-card-actions .action-edit:hover { color: #27634f; background: #e4eee5; }
+.entry-card-actions .action-approve { color: #4d7652; background: #edf4e9; }
+.entry-card-actions .action-approve:hover { color: #fff; background: #4d7652; }
+.entry-card-actions .action-delete { color: #a34c3a; background: #fff1ed; }
+.entry-card-actions .action-delete:hover { color: #fff; background: #b44b39; }
+.entry-card-actions button:disabled { color: #adb6ae; background: #f3f4f2; }
+
+.entry-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.entry-status-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 10px;
+  border: 1px solid #edf1eb;
+  border-radius: 12px;
+  background: #fafbf8;
+}
+
+.manage-card {
+  display: grid;
+  grid-template-columns: 48px minmax(180px, 1fr) minmax(180px, 220px) auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 92px;
+  padding: 15px 18px;
+  border-bottom: 1px solid #edf1eb;
+  background: #fff;
+}
+.manage-card:last-child { border-bottom: 0; }
+.manage-card:hover { background: #fcfdfa; }
+.manage-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.manage-card-actions button {
+  min-height: 42px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
+}
 
 .report-filters {
   display: grid;
@@ -137,6 +187,7 @@ button { cursor: pointer; }
 @media (max-width: 1100px) {
   .report-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .manage-grid { grid-template-columns: 1fr 1fr; }
+  .manage-card { grid-template-columns: 48px minmax(150px, 1fr) 210px auto; }
 }
 @media (max-width: 760px) {
   .workspace-main h1.font-serif { font-size: 34px; }
@@ -148,6 +199,14 @@ button { cursor: pointer; }
   .entry-card-actions { grid-column: 2; }
   .entry-card-actions { padding: 8px 0 0; border-left: 0; border-top: 1px solid #edf1eb; }
   .report-filters,
-  .manage-grid { grid-template-columns: 1fr; }
+  .manage-grid,
+  .entry-filter-grid { grid-template-columns: 1fr; }
+  .entry-status-toolbar { align-items: flex-start; flex-direction: column; }
+  .manage-card {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+  .manage-card-detail,
+  .manage-card-actions { grid-column: 2; }
+  .manage-card-actions { justify-content: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
