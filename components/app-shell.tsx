@@ -127,7 +127,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       >
         {navigation}
       </Drawer>
-      <Box component="main" sx={{ ml: { md: `${drawerWidth}px` }, pt: { xs: 10, md: 8 }, px: { xs: 2, sm: 3, lg: 5, xl: 7 }, pb: { xs: 5, md: 8 }, minHeight: "100vh", backgroundImage: "radial-gradient(rgba(24,35,31,.028) .65px, transparent .65px)", backgroundSize: "8px 8px" }}>
+      <Box component="main" className="workspace-main" sx={{ ml: { md: `${drawerWidth}px` }, pt: { xs: 10, md: 8 }, px: { xs: 2, sm: 3, lg: 5, xl: 7 }, pb: { xs: 5, md: 8 }, minHeight: "100vh" }}>
         {children}
       </Box>
     </Box>
