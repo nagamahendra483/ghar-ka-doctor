@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
+import { Alert, Box, Button, Chip, Paper, Stack, Typography } from "@mui/material";
 import { ArrowUpRight, Check, Clock3, MapPin, Play, Plus, StopCircle, Users, Wrench } from "lucide-react";
 import Link from "next/link";
 import { useAuth } from "@/components/auth-provider";
@@ -68,8 +69,20 @@ function WorkerDashboard() {
 
   return <div className="mx-auto max-w-[1050px] animate-rise">
     <div className="mb-7 flex flex-wrap items-end justify-between gap-3"><div><p className="text-sm font-bold text-[#748079]">{new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", weekday: "long", day: "numeric", month: "long" }).format(new Date())}</p><h1 className="mt-1 font-serif text-[32px] leading-tight sm:text-[38px]">Good work, {profile?.full_name?.split(" ")[0]}.</h1></div><Link href="/app/history" className="hidden items-center gap-1 text-sm font-bold text-[#27634f] sm:flex">Full history <ArrowUpRight size={16}/></Link></div>
-    {error && <div role="alert" className="mb-5 rounded-md border border-[#f1cfc7] bg-[#fff7f4] p-3 text-sm text-[#9f4635]">{error}</div>}
-    <div className="grid gap-4 lg:grid-cols-[1.35fr_.65fr]">
+    {error && <Alert severity="error" className="mb-5" onClose={() => setError("")}>{error}</Alert>}
+    <Paper variant="outlined" sx={{ mb: 2.5, p: { xs: 1.5, sm: 2 }, borderRadius: 2 }}>
+      <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ alignItems: { sm: "center" }, justifyContent: "space-between" }}>
+        <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
+          <Chip color={running ? "success" : "default"} label={running ? "Timer live" : "Ready to work"} />
+          <Box><Typography variant="body2" color="text.secondary">Today&apos;s time</Typography><Typography variant="h6" sx={{ fontWeight: 800, lineHeight: 1.2 }}>{totalHours.toFixed(1)} hours · {entries.length} visits</Typography></Box>
+        </Stack>
+        <Stack direction="row" spacing={1}>
+          <Button variant="contained" onClick={() => document.getElementById("work-actions")?.scrollIntoView({ behavior: "smooth", block: "center" })}>{running ? "View timer" : "Start a visit"}</Button>
+          <Button component={Link} href="/app/history" variant="outlined">History</Button>
+        </Stack>
+      </Stack>
+    </Paper>
+    <div id="work-actions" className="grid gap-4 lg:grid-cols-[1.35fr_.65fr]">
       <section className={`overflow-hidden rounded-lg border p-5 sm:p-7 ${running ? "border-[#27634f] bg-[#1f4d3e] text-white" : "border-[#dfe8df] bg-white"}`}>
         {running ? <><div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[.13em] text-[#cfe6bc]"><span className="status-dot"/>Work in progress</div><h2 className="mt-3 font-serif text-[28px]">{homesById.get(running.home_id)?.name || "Customer home"}</h2><p className="mt-1 flex items-center gap-1.5 text-sm text-white/65"><MapPin size={14}/>{homesById.get(running.home_id)?.address || "Started"} · {formatTime(running.start_time)}</p><div className="my-7 font-mono text-5xl font-semibold tabular-nums tracking-tight sm:text-6xl">{formatDuration(running.start_time)}</div><button disabled={busy} onClick={stopWork} className="flex min-h-[54px] w-full items-center justify-center gap-2 rounded-md bg-[#d9ef8b] text-base font-extrabold text-[#1f4d3e] hover:bg-[#e5f5ad]"><StopCircle size={20}/>{busy ? "Stopping..." : "Stop work"}</button></> : <><div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[.13em] text-[#637168]"><Clock3 size={15}/>Ready when you are</div><h2 className="mt-3 font-serif text-[28px]">Start a visit</h2><form className="mt-5 space-y-4" onSubmit={startWork}><div><label className="label" htmlFor="home">Customer home</label><select className="field" id="home" value={homeId} onChange={(event) => setHomeId(event.target.value)} required><option value="" disabled>Select a home</option>{homes.map((home) => <option key={home.id} value={home.id}>{home.name}{home.client_name ? ` · ${home.client_name}` : ""}</option>)}</select>{homes.length === 0 && <p className="mt-2 text-xs text-[#8b5545]">No active homes yet. Ask your admin to add one.</p>}</div><div><label className="label" htmlFor="notes">Notes <span className="normal-case tracking-normal text-[#9ca69e]">(optional)</span></label><textarea id="notes" className="field min-h-[76px] resize-y" placeholder="What are you working on?" value={notes} onChange={(event) => setNotes(event.target.value)}/></div><button disabled={busy || homes.length === 0} className="btn-primary w-full text-base"><Play size={18} fill="currentColor"/>{busy ? "Starting..." : "Start work"}</button></form></>}
       </section>
@@ -113,7 +126,7 @@ function AdminDashboard() {
 
   return <div className="mx-auto max-w-[1150px] animate-rise">
     <div className="mb-7 flex flex-wrap items-end justify-between gap-3"><div><p className="text-sm font-bold text-[#748079]">Live overview · {new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", weekday: "long", day: "numeric", month: "long" }).format(new Date())}</p><h1 className="mt-1 font-serif text-[32px] leading-tight sm:text-[38px]">The team, right now.</h1></div><Link href="/app/reports" className="btn-secondary"><ArrowUpRight size={16}/>Open reports</Link></div>
-    {error && <p role="alert" className="mb-4 rounded-md bg-[#fff4f1] p-3 text-sm text-[#9f4635]">{error}</p>}
+    {error && <Alert severity="error" className="mb-4" onClose={() => setError("")}>{error}</Alert>}
     <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3"><StatCard label="On the clock" value={String(running.length).padStart(2, "0")} icon={<Clock3 size={18}/>} accent/><StatCard label="Active workers" value={String(workersCount).padStart(2, "0")} icon={<Users size={18}/>}/><StatCard label="Active homes" value={String(homes.length).padStart(2, "0")} icon={<MapPin size={18}/>} className="col-span-2 sm:col-span-1"/></div>
     <div className="mb-4 flex items-end justify-between"><div><p className="text-xs font-extrabold uppercase tracking-[.13em] text-[#7b867f]">Live timers</p><h2 className="mt-1 font-serif text-[23px]">Currently working</h2></div><button className="text-xs font-bold text-[#27634f]" onClick={() => void load()}>Refresh</button></div>
     {running.length === 0 ? <div className="panel flex min-h-[170px] flex-col items-center justify-center text-center"><span className="grid h-12 w-12 place-items-center rounded-full bg-[#eef4e9] text-[#27634f]"><Check size={21}/></span><p className="mt-3 font-bold">No active timers</p><p className="mt-1 text-sm text-[#818c84]">Live work appears here as the team checks in.</p></div> : <div className="grid gap-3 md:grid-cols-2">{running.map((entry) => <article key={entry.id} className="panel p-4 sm:p-5"><div className="flex items-start justify-between gap-4"><div className="flex min-w-0 items-center gap-3"><span className="grid h-11 w-11 flex-none place-items-center rounded-full bg-[#f0e5d7] text-[#805a3b]"><Wrench size={19}/></span><div className="min-w-0"><p className="truncate font-bold">{entry.worker?.full_name || "Worker"}</p><p className="mt-1 text-xs text-[#78837b]">{entry.worker?.trade || "Team member"}</p></div></div><div className="flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[.1em] text-[#4d8653]"><span className="status-dot"/>LIVE</div></div><div className="mt-4 flex items-center justify-between border-t border-[#edf0eb] pt-4"><div className="min-w-0"><p className="truncate text-sm font-bold">{entry.home?.name || "Customer home"}</p><p className="mt-1 truncate text-xs text-[#859087]">{entry.home?.client_name || entry.home?.address || ""} · since {formatTime(entry.start_time)}</p></div><p className="ml-3 flex-none font-mono text-lg font-bold tabular-nums">{formatDuration(entry.start_time)}</p></div></article>)}</div>}
@@ -122,6 +135,6 @@ function AdminDashboard() {
 }
 
 function StatCard({ label, value, icon, accent = false, className = "" }: { label: string; value: string; icon: React.ReactNode; accent?: boolean; className?: string }) {
-  return <div className={`panel flex min-h-[116px] flex-col justify-between p-4 sm:p-5 ${accent ? "border-[#d6e3d2] bg-[#eaf2e8]" : ""} ${className}`}><div className={`flex items-center justify-between text-xs font-bold ${accent ? "text-[#4d6e51]" : "text-[#758179]"}`}>{label}<span className="grid h-8 w-8 place-items-center rounded-md bg-white/80 text-[#27634f]">{icon}</span></div><p className="font-serif text-4xl tabular-nums">{value}</p></div>;
+  return <Paper variant="outlined" className={className} sx={{ display: "flex", minHeight: 116, flexDirection: "column", justifyContent: "space-between", p: { xs: 2, sm: 2.5 }, borderColor: accent ? "#d6e3d2" : "divider", bgcolor: accent ? "#eaf2e8" : "background.paper", borderRadius: 2 }}><Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center" }}><Typography variant="caption" color="text.secondary" sx={{ fontWeight: 800 }}>{label}</Typography><Box sx={{ display: "grid", placeItems: "center", width: 34, height: 34, borderRadius: 1.5, bgcolor: "rgba(255,255,255,.8)", color: "primary.main" }}>{icon}</Box></Stack><Typography variant="h4" sx={{ fontFamily: "Georgia, serif", fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{value}</Typography></Paper>;
 }
 function ClipboardIcon() { return <Clock3 size={16}/>; }

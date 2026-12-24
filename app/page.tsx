@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
+import { Alert, Box, Button, Chip, CircularProgress, Divider, IconButton, InputAdornment, Paper, Stack, TextField, Typography } from "@mui/material";
 import { ArrowRight, BriefcaseBusiness, Eye, EyeOff, House, ShieldCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/components/auth-provider";
@@ -38,35 +39,33 @@ export default function SignInPage() {
     finally { setBusy(false); }
   }
 
-  return <main className="page-grain min-h-screen lg:grid lg:grid-cols-[minmax(0,1.08fr)_minmax(430px,.92fr)]">
-    <section className="relative hidden min-h-screen flex-col justify-between overflow-hidden bg-[#1d483b] p-12 text-white lg:flex xl:p-16">
-      <div className="absolute -right-36 -top-32 h-[540px] w-[540px] rounded-full border border-white/10" />
-      <div className="absolute -right-12 -top-8 h-[290px] w-[290px] rounded-full border border-white/10" />
-      <div className="relative flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-lg bg-[#d9ef8b] text-[#1d483b]"><House size={23} strokeWidth={2.5}/></span><span className="text-[15px] font-bold tracking-wide">GHAR KA DOCTOR</span></div>
-      <div className="relative max-w-[550px] pb-10">
-        <p className="mb-5 text-xs font-bold uppercase tracking-[.2em] text-[#d9ef8b]">Work, accounted for.</p>
-        <h1 className="font-serif text-6xl leading-[1.05] xl:text-7xl">Good work deserves a good record.</h1>
-        <p className="mt-7 max-w-md text-base leading-7 text-white/70">One clear view of every visit, every hour, and every home your team takes care of.</p>
-      </div>
-      <div className="relative flex items-center gap-2 text-sm text-white/55"><ShieldCheck size={16}/> Private time logs for your team</div>
-    </section>
-    <section className="flex min-h-screen items-center justify-center px-5 py-10 sm:px-10">
-      <div className="w-full max-w-[410px] animate-rise">
-        <div className="mb-10 flex items-center gap-3 lg:hidden"><span className="grid h-10 w-10 place-items-center rounded-lg bg-[#27634f] text-[#d9ef8b]"><House size={21}/></span><span className="text-sm font-extrabold tracking-wide">GHAR KA DOCTOR</span></div>
-        <p className="mb-2 text-sm font-bold uppercase tracking-[.13em] text-[#627168]">Team timekeeping</p>
-        <h2 className="font-serif text-[38px] leading-tight">{signup ? "Create your account" : "Welcome back"}</h2>
-        <p className="mt-3 text-[15px] leading-6 text-[#68746d]">{signup ? "Your account will be created as a worker." : "Sign in to see your work log."}</p>
-        <form className="mt-8 space-y-5" onSubmit={submit}>
-          {signup && <div><label className="label" htmlFor="fullName">Full name</label><input id="fullName" autoComplete="name" className="field" value={fullName} onChange={(event) => setFullName(event.target.value)} required /></div>}
-          <div><label className="label" htmlFor="email">Email address</label><input id="email" className="field" type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} required /></div>
-          <div><label className="label" htmlFor="password">Password</label><div className="relative"><input id="password" className="field pr-12" type={showPassword ? "text" : "password"} autoComplete={signup ? "new-password" : "current-password"} minLength={6} value={password} onChange={(event) => setPassword(event.target.value)} required /><button className="absolute right-0 top-0 grid h-12 w-12 place-items-center text-[#748079]" type="button" title={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword(!showPassword)}>{showPassword ? <EyeOff size={18}/> : <Eye size={18}/>}</button></div></div>
-          {(error || authError) && <p role="alert" className="rounded-md border border-[#f1cfc7] bg-[#fff7f4] px-3 py-2.5 text-sm text-[#9f4635]">{error || authError}</p>}
-          {message && <p role="status" className="rounded-md border border-[#d6e5cb] bg-[#f5faef] px-3 py-2.5 text-sm text-[#42643c]">{message}</p>}
-          <button className="btn-primary w-full" disabled={busy}>{busy ? "Please wait..." : signup ? "Create account" : "Sign in"}<ArrowRight size={17}/></button>
-        </form>
-        <div className="mt-6 text-center text-sm text-[#68746d]">{signup ? "Already have an account?" : "New to the team?"}<button className="ml-1 font-bold text-[#27634f] underline decoration-[#bfd2c4] underline-offset-4" onClick={() => { setSignup(!signup); setError(""); setMessage(""); }} type="button">{signup ? "Sign in" : "Create worker account"}</button></div>
-        <div className="mt-10 flex items-center justify-center gap-2 text-xs text-[#8a948e]"><BriefcaseBusiness size={14}/> Work entries are shown in India Standard Time</div>
-      </div>
-    </section>
-  </main>;
+  return <Box component="main" sx={{ minHeight: "100vh", display: "grid", gridTemplateColumns: { xs: "1fr", lg: "1.1fr .9fr" }, bgcolor: "background.default" }}>
+    <Box sx={{ display: { xs: "none", lg: "flex" }, minHeight: "100vh", p: { lg: 7, xl: 9 }, flexDirection: "column", justifyContent: "space-between", bgcolor: "primary.dark", color: "common.white", backgroundImage: "radial-gradient(circle at 85% 20%, rgba(217,239,139,.13), transparent 28%), linear-gradient(145deg, #1d483b, #27634f)" }}>
+      <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}><House size={25} color="#d9ef8b"/><Typography variant="subtitle1" sx={{ fontWeight: 900, letterSpacing: ".08em" }}>GHAR KA DOCTOR</Typography></Stack>
+      <Box sx={{ maxWidth: 570 }}><Chip icon={<ShieldCheck size={15}/>} label="Private team timekeeping" sx={{ mb: 3, color: "#e8f4ca", bgcolor: "rgba(255,255,255,.1)", fontWeight: 700 }} /><Typography variant="h2" sx={{ fontFamily: "Georgia, serif", fontWeight: 500, lineHeight: 1.08, fontSize: { lg: 54, xl: 66 } }}>Good work deserves a good record.</Typography><Typography sx={{ mt: 3, maxWidth: 430, color: "rgba(255,255,255,.72)", lineHeight: 1.8 }}>One clear view of every visit, every hour, and every home your team takes care of.</Typography></Box>
+      <Typography variant="caption" sx={{ color: "rgba(255,255,255,.6)" }}>Work accounted for, in India Standard Time.</Typography>
+    </Box>
+    <Box sx={{ display: "grid", placeItems: "center", px: { xs: 2, sm: 4 }, py: 5 }}>
+      <Stack spacing={3} sx={{ width: "100%", maxWidth: 430 }}>
+        <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", display: { lg: "none" } }}><House size={24} color="#27634f"/><Typography variant="subtitle1" sx={{ fontWeight: 900, letterSpacing: ".06em" }}>GHAR KA DOCTOR</Typography></Stack>
+        <Box><Typography variant="overline" color="primary.main" sx={{ fontWeight: 800, letterSpacing: ".12em" }}>Team timekeeping</Typography><Typography variant="h4" sx={{ mt: .5, fontFamily: "Georgia, serif", fontWeight: 600 }}>{signup ? "Create your account" : "Welcome back"}</Typography><Typography color="text.secondary" sx={{ mt: 1 }}>{signup ? "Your account will be created as a worker." : "Sign in to see your work log."}</Typography></Box>
+        <Paper component="form" variant="outlined" onSubmit={submit} sx={{ p: { xs: 2.25, sm: 3 }, borderRadius: 2 }}>
+          <Stack spacing={2.2}>
+            {signup && <TextField id="fullName" label="Full name" autoComplete="name" value={fullName} onChange={(event) => setFullName(event.target.value)} required />}
+            <TextField id="email" label="Email address" type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} required />
+            <TextField id="password" label="Password" type={showPassword ? "text" : "password"} autoComplete={signup ? "new-password" : "current-password"} value={password} onChange={(event) => setPassword(event.target.value)} required slotProps={{ htmlInput: { minLength: 6 }, input: { endAdornment: <InputAdornment position="end"><IconButton aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword((value) => !value)} edge="end">{showPassword ? <EyeOff size={18}/> : <Eye size={18}/>}</IconButton></InputAdornment> } }} />
+            {(error || authError) && <Alert severity="error" role="alert">{error || authError}</Alert>}
+            {message && <Alert severity="success" role="status">{message}</Alert>}
+            <Button type="submit" variant="contained" size="large" fullWidth disabled={busy} endIcon={busy ? <CircularProgress size={17} color="inherit"/> : <ArrowRight size={18}/>} sx={{ minHeight: 50 }}>{busy ? "Please wait..." : signup ? "Create account" : "Sign in"}</Button>
+          </Stack>
+        </Paper>
+        <Stack direction="row" spacing={1} sx={{ justifyContent: "center", alignItems: "center", flexWrap: "wrap" }}>
+          <Typography variant="body2" color="text.secondary">{signup ? "Already have an account?" : "New to the team?"}</Typography>
+          <Button size="small" onClick={() => { setSignup(!signup); setError(""); setMessage(""); }}>{signup ? "Sign in" : "Create worker account"}</Button>
+        </Stack>
+        <Divider><BriefcaseBusiness size={14}/></Divider>
+        <Typography variant="caption" color="text.secondary" sx={{ textAlign: "center" }}>Work entries are shown in India Standard Time</Typography>
+      </Stack>
+    </Box>
+  </Box>;
 }
